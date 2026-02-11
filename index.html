@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi princesa hermosa 💖</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(270deg, #ffe6f0, #ffd6e8, #e6f7ff, #fff1fa);
+  background-size: 600% 600%;
+  animation: fondoAnimado 18s ease infinite;
+}
+
+@keyframes fondoAnimado {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== CORAZONES ===== */
+.fondo-corazones span {
+  position: absolute;
+  animation: flotar 12s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes flotar {
+  0% { transform: translateY(110vh); opacity: 0; }
+  20% { opacity: 0.6; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* ===== CONTENEDORES ===== */
+.contenedor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255,255,255,0.92);
+  padding: 55px 70px;
+  border-radius: 32px;
+  text-align: center;
+  z-index: 5;
+  box-shadow: 0 0 55px rgba(255,105,180,0.45);
+}
+
+h1 {
+  color: #ff4d6d;
+  font-size: 2.6em;
+}
+
+/* ===== BOTONES ===== */
+button {
+  padding: 15px 40px;
+  font-size: 1.2em;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#si { background: #ff4d6d; color: white; }
+#no { background: #999; color: white; position: relative; }
+
+/* ===== CARTA ===== */
+.contenedor.carta {
+  display: none;
+  width: 95vw;
+  max-width: 720px;
+}
+
+/* ===== TEXTO ===== */
+#textoCarta {
+  margin-top: 25px;
+  font-size: 1.6em;
+  line-height: 2.4;
+  letter-spacing: 0.06em;
+  white-space: pre-wrap;
+}
+
+#firmaFinal {
+  margin-top: 40px;
+  font-size: 1.5em;
+  color: #ff4d6d;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+/* ===== LATIDO DE TODA LA CARTA ===== */
+.latido {
+  animation: latidoSuave 2.8s ease-in-out infinite;
+}
+
+@keyframes latidoSuave {
+  0%   { box-shadow: 0 0 55px rgba(255,105,180,0.45); }
+  50%  { box-shadow: 0 0 90px rgba(255,105,180,0.85); }
+  100% { box-shadow: 0 0 55px rgba(255,105,180,0.45); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="fondo-corazones"></div>
+
+<!-- 🎵 AUDIO: suena TODO el tiempo (tras el primer clic permitido) -->
+<audio id="musica" preload="auto" loop playsinline>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_4b9a3c2b93.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PREGUNTA -->
+<div class="contenedor" id="pregunta">
+  <h1>💖 Mi princesa hermosa 💖</h1>
+  <p>¿Te gustaría ser mi San Valentín?</p>
+  <button id="si">Sí 💘</button>
+  <button id="no">No 🙈</button>
+</div>
+
+<!-- CARTA -->
+<div class="contenedor carta" id="carta">
+  <h1>💌 Te Amo 💌</h1>
+  <p id="textoCarta"></p>
+  <p id="firmaFinal">Siempre tuyo, para toda la vida 💖</p>
+</div>
+
+<script>
+/* ===== AUDIO: INICIA AL PRIMER CLIC Y NO SE CORTA ===== */
+const musica = document.getElementById("musica");
+
+function iniciarMusica() {
+  musica.volume = 0.4;
+  musica.play().catch(() => {});
+  document.removeEventListener("click", iniciarMusica);
+}
+document.addEventListener("click", iniciarMusica);
+
+/* ===== ELEMENTOS ===== */
+const siBtn = document.getElementById("si");
+const noBtn = document.getElementById("no");
+const pregunta = document.getElementById("pregunta");
+const carta = document.getElementById("carta");
+const textoCarta = document.getElementById("textoCarta");
+const firmaFinal = document.getElementById("firmaFinal");
+
+/* BOTÓN NO */
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random()*260 - 130 + "px";
+  noBtn.style.top = Math.random()*260 - 130 + "px";
+});
+
+/* TEXTO DE LA CARTA */
+const texto =
+`Prometo cuidarte, respetarte
+y estar para ti en cada momento.
+
+En los días buenos, celebrar contigo.
+En los días difíciles, sostenerte fuerte.
+
+Siempre me esforzaré por ti,
+porque tu sonrisa vale todo.
+
+Gracias por elegir mi corazón
+y por ser mi San Valentín 💖`;
+
+let i = 0;
+function escribirCarta() {
+  if (i < texto.length) {
+    textoCarta.innerText += texto.charAt(i);
+    i++;
+    setTimeout(escribirCarta, 45);
+  } else {
+    firmaFinal.style.opacity = 1;
+  }
+}
+
+/* BOTÓN SÍ */
+siBtn.onclick = function () {
+  pregunta.style.display = "none";
+  carta.style.display = "block";
+  carta.classList.add("latido");
+  escribirCarta();
+};
+
+/* CORAZONES */
+const fondo = document.querySelector(".fondo-corazones");
+for (let i = 0; i < 25; i++) {
+  const s = document.createElement("span");
+  s.innerHTML = "💖";
+  s.style.left = Math.random()*100+"vw";
+  s.style.fontSize = 16+Math.random()*24+"px";
+  s.style.animationDuration = 8+Math.random()*8+"s";
+  fondo.appendChild(s);
+}
+</script>
+
+</body>
+</html>
